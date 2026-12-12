@@ -1,10 +1,8 @@
 import com.ds.behavioral.strategy.*;
 import com.ds.creational.singleton.MySql;
+import com.ds.structural.bridge.*;
 import com.ds.structural.facade.Consumidor;
 import com.ds.structural.facade.Produto;
-import com.ds.structural.facade.Vendas.EmailPedido;
-import com.ds.structural.facade.Vendas.PagamentoBoleto;
-import com.ds.structural.facade.Vendas.Pedido;
 import com.ds.structural.facade.Vendas.VendaFacade;
 
 import java.math.BigDecimal;
@@ -17,9 +15,10 @@ public class Main {
 
         /* ESTRUTURAIS */
             /* facade(); */
+            bridge();
 
         /* CRIACIONAIS */
-        singleton();
+        /*singleton();*;
     }
 
     private static void strategy() throws Exception {
@@ -124,6 +123,39 @@ public class Main {
 
         System.out.println("====== BANCO DE DADOS MYSQL2 ====== \n");
         database2.info();
+    }
+
+    private static void bridge() {
+        /*
+         * Padrão Estrtutural Bridge  =================================================================================
+         * Desacopla uma abstração de sua implementação, ou seja, permitie dividir uma classe grande
+         * ou um conjunto de classes diretamente ligadas em duas hierarquias separadas, deste modo as duas
+         * hierarquias podem variar de forma independente
+         *
+         * Quando se deseja evitar uma ligação permanente entre uma abstração e a sua implementação
+         * Quando uma mudança na implementação não deve causar impacto no cliente; #
+         * Quando existe uma proliferação de classes
+         *
+         */
+
+        CanalDeEnvioInterface canalEmail = new Email();
+        CanalDeEnvioInterface canalSMS = new SMS();
+
+        MensagemAdmin mensagemAdmin = new MensagemAdmin(canalEmail);
+        mensagemAdmin.setAssunto("Primeira mensagem");
+        mensagemAdmin.setMensagem("Olá usuário");
+        mensagemAdmin.enviar();
+
+        MensagemUsuario mensagemUser = new MensagemUsuario(canalEmail);
+        mensagemUser.setAssunto("Primeira mensagem");
+        mensagemUser.setMensagem("Olá Administrador");
+        mensagemUser.enviar();
+
+        MensagemAdmin mensagemAdminSMS = new MensagemAdmin(canalSMS);
+        mensagemAdminSMS.setAssunto("Primeira mensagem");
+        mensagemAdminSMS.setMensagem("Olá usuário");
+        mensagemAdminSMS.enviar();
+
     }
 
 }
