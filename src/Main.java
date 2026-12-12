@@ -1,4 +1,5 @@
 import com.ds.behavioral.strategy.*;
+import com.ds.creational.singleton.MySql;
 import com.ds.structural.facade.Consumidor;
 import com.ds.structural.facade.Produto;
 import com.ds.structural.facade.Vendas.EmailPedido;
@@ -15,7 +16,10 @@ public class Main {
            /* strategy(); */
 
         /* ESTRUTURAIS */
-            facade();
+            /* facade(); */
+
+        /* CRIACIONAIS */
+        singleton();
     }
 
     private static void strategy() throws Exception {
@@ -86,7 +90,40 @@ public class Main {
         PagamentoBoleto pagamento = new PagamentoBoleto(pedido);
         EmailPedido email = new EmailPedido(pedido);
          */
+    }
 
+    private static void singleton() {
+        /* Padrão Criacional Singleton  ================================================================================
+        *  Considerado um padrão Antipattern
+        *  Viola o SOLID SRP, pois acumula também a responsabilidade pela própria instância
+        *  Quando deve existir apenas uma instância de classe, devemos usar esse padrão
+        * */
+
+        MySql database1 = MySql.getInstance();
+
+        String query = "CREATE TABLE usuario (" +
+                            "id INT(11) AUTO_INCREMENT PRIMARY KEY," +
+                            "nome VARCHAR(100) NOT_NULL," +
+                            "email VARCHAR(60)," +
+                            "senha VARCHAR(100)" +
+                        ");";
+
+        database1.executeQuery(query);
+        System.out.println("====== BANCO DE DADOS MYSQL1 ====== \n");
+        database1.info();
+
+        MySql database2 = MySql.getInstance();
+        System.out.println("====== BANCO DE DADOS MYSQL2 ====== \n");
+        database2.info();
+
+        System.out.println("====== MUDAR USUÁRIO BANCO DE DADOS MYSQL1 ====== \n");
+        database1.setUser("dbadmin");
+
+        System.out.println("====== BANCO DE DADOS MYSQL1 ====== \n");
+        database1.info();
+
+        System.out.println("====== BANCO DE DADOS MYSQL2 ====== \n");
+        database2.info();
     }
 
 }
