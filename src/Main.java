@@ -1,6 +1,9 @@
 import com.ds.behavioral.strategy.*;
 import com.ds.creational.singleton.MySql;
 import com.ds.structural.bridge.*;
+import com.ds.structural.decorator.BordaRequeijao;
+import com.ds.structural.decorator.MassaIntegral;
+import com.ds.structural.decorator.PizzaQueijo;
 import com.ds.structural.facade.Consumidor;
 import com.ds.structural.facade.Produto;
 import com.ds.structural.facade.Vendas.VendaFacade;
@@ -15,15 +18,16 @@ public class Main {
 
         /* ESTRUTURAIS */
             /* facade(); */
-            bridge();
+            /* bridge(); */
+            decorator();
 
         /* CRIACIONAIS */
-        /*singleton();*;
+        /* singleton(); */;
     }
 
     private static void strategy() throws Exception {
         /*
-         * Padrão Comportamental Strategy ==============================================================================
+         * Padrão Comportamental Strategy 
          * Quando muitras classes fazem a mesma coisa de forma diferente
          * Quando se necessita de variantes de um algoritimo
          * Quando é necessário evitar a exposição de dados ou algorítmos sensíveis
@@ -52,7 +56,7 @@ public class Main {
 
     private static void facade() {
         /*
-         * Padrão Estrutural Facade ====================================================================================
+         * Padrão Estrutural Facade
          * Quando é necessário fornecer uma interface simples para um subsistema complexo
          * Diminui o acoplamento entre classes do subsistema, quando existe muita dependência entre as classes
          * Quando se deseja estruturar subsistemas em camadas, uma Facade define o ponto de entreda para cada nível
@@ -92,7 +96,7 @@ public class Main {
     }
 
     private static void singleton() {
-        /* Padrão Criacional Singleton  ================================================================================
+        /* Padrão Criacional Singleton
         *  Considerado um padrão Antipattern
         *  Viola o SOLID SRP, pois acumula também a responsabilidade pela própria instância
         *  Quando deve existir apenas uma instância de classe, devemos usar esse padrão
@@ -127,7 +131,7 @@ public class Main {
 
     private static void bridge() {
         /*
-         * Padrão Estrtutural Bridge  =================================================================================
+         * Padrão Estrtutural Bridge
          * Desacopla uma abstração de sua implementação, ou seja, permitie dividir uma classe grande
          * ou um conjunto de classes diretamente ligadas em duas hierarquias separadas, deste modo as duas
          * hierarquias podem variar de forma independente
@@ -155,6 +159,35 @@ public class Main {
         mensagemAdminSMS.setAssunto("Primeira mensagem");
         mensagemAdminSMS.setMensagem("Olá usuário");
         mensagemAdminSMS.enviar();
+
+    }
+
+    private static void decorator() {
+        /* Padrão Decorator
+         *
+         * Quando for necessário adicionar comportamentos a objetos individuais de forma dinâmica a transparente
+         * Ao implementar comportamentos que podem ser fundamentais para determinados objetos e ao mesmo tempo
+         *  desnecessários ou inapropriados a outros
+         *
+         * Quando um grande número de extensões produziria uma grande quantidade de subclasses para suportar todas
+         *  as combinações de comportamentos possíveis. Ou quando uma definição de classe estiver oculta ou indisponível
+         *  para subclassificação.
+         */
+
+        PizzaQueijo pizzaQueijo = new PizzaQueijo();
+        System.out.printf("Descrição: %s \n", pizzaQueijo.getDescricao());
+        System.out.printf("Preço R$: %s \n \n", pizzaQueijo.getPreco());
+
+        var pizzaQueijoBordaRequeijao = new BordaRequeijao(pizzaQueijo);
+
+        System.out.printf("Descrição: %s \n", pizzaQueijoBordaRequeijao.getDescricao());
+        System.out.printf("Preço R$: %s \n \n", pizzaQueijoBordaRequeijao.getPreco());
+
+        var pizzaQueijo_BordaRequeijao_MassaIntegral = new MassaIntegral(pizzaQueijoBordaRequeijao);
+
+        System.out.printf("Descrição: %s \n", pizzaQueijo_BordaRequeijao_MassaIntegral.getDescricao());
+        System.out.printf("Preço R$: %s \n \n", pizzaQueijo_BordaRequeijao_MassaIntegral.getPreco());
+
 
     }
 
