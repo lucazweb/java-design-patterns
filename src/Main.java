@@ -1,4 +1,8 @@
 import com.ds.behavioral.strategy.*;
+import com.ds.behavioral.template_method.Gateway;
+import com.ds.behavioral.template_method.PagamentoCredito;
+import com.ds.behavioral.template_method.PagamentoDebito;
+import com.ds.behavioral.template_method.PagamentoDinheiro;
 import com.ds.creational.singleton.MySql;
 import com.ds.structural.bridge.*;
 import com.ds.structural.decorator.BordaRequeijao;
@@ -15,11 +19,12 @@ public class Main {
 
         /* COMPORTAMENTAIS */
            /* strategy(); */
+            templateMethod();
 
         /* ESTRUTURAIS */
             /* facade(); */
             /* bridge(); */
-            decorator();
+            /* decorator(); */
 
         /* CRIACIONAIS */
         /* singleton(); */;
@@ -27,7 +32,7 @@ public class Main {
 
     private static void strategy() throws Exception {
         /*
-         * Padrão Comportamental Strategy 
+         * Padrão Comportamental Strategy
          * Quando muitras classes fazem a mesma coisa de forma diferente
          * Quando se necessita de variantes de um algoritimo
          * Quando é necessário evitar a exposição de dados ou algorítmos sensíveis
@@ -131,7 +136,7 @@ public class Main {
 
     private static void bridge() {
         /*
-         * Padrão Estrtutural Bridge
+         * Padrão Estrtrutural Bridge
          * Desacopla uma abstração de sua implementação, ou seja, permitie dividir uma classe grande
          * ou um conjunto de classes diretamente ligadas em duas hierarquias separadas, deste modo as duas
          * hierarquias podem variar de forma independente
@@ -189,6 +194,37 @@ public class Main {
         System.out.printf("Preço R$: %s \n \n", pizzaQueijo_BordaRequeijao_MassaIntegral.getPreco());
 
 
+    }
+
+    private static void templateMethod() {
+        /* Padrão Comportamental Template Method
+        *
+        *   O padrão Template Method define o ESQUELETO DE UM ALGORITIMO dentro de um método, transferindo alguns de
+        *    de seus passos para subclasses. O Template Method permite que as subclasses redefinam certos passos
+        *    de um algoritimo sem alterar a estrutura do mesmo.
+        *
+        *   Para implementar partes invariantes de um algoritimo apenas uma vez, deixando para as subclasses apenas
+        *   a implementação daquilo que pode variar.
+        *
+        *   Controlar extensões de subclasses, sabendo o que as subclasses devem implementar e até onde devem implemntar
+        *
+        *   Evitar duplicação de código entre classes comuns;
+        * */
+
+        BigDecimal valor = new BigDecimal("1000");
+        Gateway gateway = new Gateway();
+
+        System.out.println("Crédito: ");
+        PagamentoCredito pagCredito = new PagamentoCredito(valor, gateway);
+        pagCredito.realizarCobranca();
+
+        System.out.println("Débito: ");
+        PagamentoDebito pagDebito = new PagamentoDebito(valor, gateway);
+        pagDebito.realizarCobranca();
+
+        System.out.println("Dinheiro: ");
+        PagamentoDinheiro pagDinheiro = new PagamentoDinheiro(valor, gateway);
+        pagDinheiro.realizarCobranca();
     }
 
 }
