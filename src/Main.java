@@ -1,3 +1,5 @@
+import com.ds.behavioral.observer.*;
+import com.ds.behavioral.state.Pedido;
 import com.ds.behavioral.strategy.*;
 import com.ds.behavioral.template_method.Gateway;
 import com.ds.behavioral.template_method.PagamentoCredito;
@@ -5,6 +7,7 @@ import com.ds.behavioral.template_method.PagamentoDebito;
 import com.ds.behavioral.template_method.PagamentoDinheiro;
 import com.ds.creational.singleton.MySql;
 import com.ds.structural.bridge.*;
+import com.ds.structural.bridge.Email;
 import com.ds.structural.decorator.BordaRequeijao;
 import com.ds.structural.decorator.MassaIntegral;
 import com.ds.structural.decorator.PizzaQueijo;
@@ -19,7 +22,9 @@ public class Main {
 
         /* COMPORTAMENTAIS */
            /* strategy(); */
-            templateMethod();
+           /* templateMethod(); */
+            /* observer(); */
+            state();
 
         /* ESTRUTURAIS */
             /* facade(); */
@@ -225,6 +230,63 @@ public class Main {
         System.out.println("Dinheiro: ");
         PagamentoDinheiro pagDinheiro = new PagamentoDinheiro(valor, gateway);
         pagDinheiro.realizarCobranca();
+    }
+
+    private static void observer() {
+        /*
+         * Padrão comportamental OBSERVER
+         *  O Observer é um padrão de projeto de software que define uma dependência um-para-muitos entre objetos
+         *   de modo que quando um objeto muda seu estado, todos seus DEPENDENTES são NOTIFICADOS e ATUALIZADOS
+         *   automaticamente.
+         *
+         *  Quando uma abstração tem dois aspectos, um depende do outro, é necessário que eles possam variar e serem
+         *  reutilizados independentemente
+         *
+         *  Quando uma alteração de um objeto requer a alteração de outros, e não se conhece quantos objetos precisam
+         *  ser alterados
+         *
+         *  Quando um objeto deve ser capaz de notificar outros objetos sem os conhecer, ou seja, tais objetos não podem
+         *  ser fortemente acoplados
+         *
+         *  Suporte para comunicação via Broadcast
+         */
+
+        Newsletter newsletter = new Newsletter();
+        Funcionario funcionario1 = new Funcionario("Lucas", "luczfun@gmail.com", newsletter);
+        Funcionario funcionario2 = new Funcionario("Lucas", "func2@gmail.com", newsletter);
+
+        Cliente cliente1 = new Cliente("Cliente 1", "cliente1@gmail.com", newsletter);
+
+        Parceiro parceiro1 = new Parceiro("Parceiro1", "parceiro1@gmail.com", newsletter);
+
+        Fornecedor fornecedor1 = new Fornecedor("Fornecedor1", "fornecedor1@gmail.com", newsletter);
+        Fornecedor fornecedor2 = new Fornecedor("Fornecedor2", "fornecedor1@gmail.com", newsletter);
+
+        newsletter.addMensagem("Primeira mensagem");
+        System.out.println("### --------------------------------------------------------------------------- \n");
+
+        newsletter.registerObserver(funcionario2);
+
+    }
+
+    private static void state() {
+        /*
+         *  Padrão comportamental STATE
+         *
+         *  O padrão STATE permite que um objeto ALTERE O SEU COMPORTAMENTO quando o seu estado interno muda.
+         *  O objeto parecerá ter mudado de classe.
+         *
+         *  Quando o comportamento de um objeto depender de seu estado interno, e com base nele mu dar seu comportamento
+         *  em tempo de execução
+         *
+         *  Quando operações possuírem instruções condicionais garndes que dependam do estado interno do objeto;
+         *
+         */
+
+        Pedido pedido = new Pedido();
+        pedido.realizarPagamento();
+        pedido.despacharPedido();
+
     }
 
 }
