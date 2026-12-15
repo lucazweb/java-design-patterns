@@ -6,6 +6,11 @@ import com.ds.behavioral.template_method.PagamentoCredito;
 import com.ds.behavioral.template_method.PagamentoDebito;
 import com.ds.behavioral.template_method.PagamentoDinheiro;
 import com.ds.creational.singleton.MySql;
+import com.ds.structural.adapter.Cobranca;
+import com.ds.structural.adapter.PagFacilAdapter;
+import com.ds.structural.adapter.Terceiros.PagFacil;
+import com.ds.structural.adapter.Terceiros.TopPagamentos;
+import com.ds.structural.adapter.TopPagamentosAdapter;
 import com.ds.structural.bridge.*;
 import com.ds.structural.bridge.Email;
 import com.ds.structural.decorator.BordaRequeijao;
@@ -24,12 +29,13 @@ public class Main {
            /* strategy(); */
            /* templateMethod(); */
             /* observer(); */
-            state();
+            /*  state(); */
 
         /* ESTRUTURAIS */
             /* facade(); */
             /* bridge(); */
             /* decorator(); */
+            adapter();
 
         /* CRIACIONAIS */
         /* singleton(); */;
@@ -286,6 +292,55 @@ public class Main {
         Pedido pedido = new Pedido();
         pedido.realizarPagamento();
         pedido.despacharPedido();
+
+    }
+
+    private static void adapter() {
+        /*
+         *  Padrão Estrutural ADAPTER
+         *  O Padrão Adapter converte a interface de uma classe para outra interface que o cliente esperar encontrar;
+         *  O Adaptador permite que classes com interfaces incopatíveis trabalhem juntas.
+         *
+         *  Quando existe a necessidade de utilizar uma classe existente e sua interface é diferente do esperado.
+         *
+         *  Quando se deseja criar uma classe reutilizável que coopera com classes não relacionadas a ela
+         *
+         *  Quando é necessário usar várias subclasses existentes, mas é impraticável adaptar sua interface
+         *  => Criando um adaptador para a superclasse, tambem se aplica a subclasse
+         */
+
+        PagFacil pagFacil = new PagFacil();
+        PagFacilAdapter pagFacilAdapter = new PagFacilAdapter(pagFacil);
+        TopPagamentos topPagamentos = new TopPagamentos();
+        TopPagamentosAdapter topPagamentosAdapter = new TopPagamentosAdapter(topPagamentos);
+
+
+        Cobranca cobranca = new Cobranca(pagFacilAdapter);
+
+        cobranca.setValor(new BigDecimal("100"));
+        cobranca.setParcelas(3);
+        cobranca.setNumeroCartao("345349034054443");
+        cobranca.setCVV("123");
+
+        if (cobranca.realizarPagamento()) {
+            System.out.println("Realizado com Sucesso \n");
+        } else {
+            System.out.println("Erro no pagamento \n");
+        }
+
+        // Mudando o gateway para TopPagamentos
+
+        cobranca.setGateway(topPagamentosAdapter);
+        cobranca.setValor(new BigDecimal("100"));
+        cobranca.setParcelas(3);
+        cobranca.setNumeroCartao("345349034054443");
+        cobranca.setCVV("123");
+
+        if (cobranca.realizarPagamento()) {
+            System.out.println("Realizado com Sucesso \n");
+        } else {
+            System.out.println("Erro no pagamento \n");
+        }
 
     }
 
